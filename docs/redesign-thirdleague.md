@@ -67,12 +67,23 @@ products), the admin shell, admin login, loading skeletons, 404 and error pages.
 - Admin: `AdminShell`, `StatCards`, `DataTable`, login
 - Copy: `messages/ar.json`, `messages/fr.json`
 
-## Verification limits
+## Visual evidence
 
-The VPS running this workspace has ~1.8 GB RAM. A Next dev server is the only
-way to render screenshots, and it exceeds the available memory; per the
-operator's instruction no dev server, headless browser, full build or Vercel
-deployment was run. Type checking was run once before the final visual tweaks
-and passed. Browser screenshots / a live preview therefore need to be produced
-on a larger machine (`npm run dev`, then capture `/ar`, `/fr`, `/ar/catalog`,
-`/ar/product/<id>`, `/ar/admin/login`).
+Screenshots are in `docs/redesign/screenshots/`:
+
+- `01-home-ar-desktop.png` — full landing page
+- `02-catalog-ar-desktop.png` — catalogue
+- `03-product-ar-desktop.png` — product detail
+- `04-admin-login-ar-desktop.png` — admin login
+- `10-header-ar.png`, `11-hero-ar.png`, `12-bento-ar.png`,
+  `13-featured-ar.png`, `14-trust-ar.png`, `15-how-it-works-ar.png`,
+  `16-faq-ar.png`, `17-final-cta-ar.png`, `18-footer-ar.png` — landing sections
+- `20-home-ar-mobile.png`, `21-catalog-ar-mobile.png` — mobile
+
+They were captured at 1440×900 / 390×844 from the server-rendered pages using
+the compiled styles and streamed content, with reveal animations forced to
+their final state. No dev server or browser is left running.
+
+The Vercel preview is still not provided: the app reads Cloudflare D1 at
+runtime and the Vercel CLI is not authenticated in this workspace.
+
