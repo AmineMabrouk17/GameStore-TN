@@ -1,21 +1,17 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { MessageCircle, Phone, Star } from "lucide-react";
-import FacebookIcon from "@/components/FacebookIcon";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui";
-import { TiltCard } from "@/components/animations/TiltCard";
 import { formatPrice } from "@/lib/format";
-import { buildTelUrl, buildWhatsappUrl } from "@/lib/whatsapp";
-import { FACEBOOK_PAGE_URL } from "@/lib/facebook";
+import { buildWhatsappUrl } from "@/lib/whatsapp";
 import type { Locale, ProductStatus, ProductWithCategory } from "@/types";
 import { cn } from "@/lib/utils";
 
 const STATUS_STYLE: Record<ProductStatus, string> = {
-  AVAILABLE: "border-primary/40 bg-primary/10 text-primary",
-  RESERVED: "border-warning/40 bg-warning/10 text-warning",
-  SOLD: "border-danger/40 bg-danger/10 text-danger",
+  AVAILABLE: "bg-white text-[#000312]",
+  RESERVED: "bg-warning text-[#000312]",
+  SOLD: "bg-white/15 text-white/70",
 };
 
 interface ProductCardProps {
@@ -36,7 +32,6 @@ export default function ProductCard({ product }: ProductCardProps) {
     : null;
   const isSold = product.status === "SOLD";
   const whatsappHref = buildWhatsappUrl(product, locale);
-  const telHref = buildTelUrl();
   const cover = product.images[0];
   const statusLabel =
     product.status === "AVAILABLE"
@@ -46,113 +41,95 @@ export default function ProductCard({ product }: ProductCardProps) {
         : t("sold");
 
   return (
-    <TiltCard className="h-full">
-      <article
-        className={cn(
-          "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/50",
-          isSold && "opacity-60",
-        )}
+    <article
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-[26px] bg-card transition-transform duration-300 hover:-translate-y-1",
+        isSold && "opacity-70",
+      )}
+    >
+      <Link
+        href={`/product/${product.id}`}
+        className="relative block aspect-[4/3] overflow-hidden bg-[radial-gradient(70%_70%_at_50%_38%,rgb(79_90_240/0.18),transparent_72%)] p-5"
+        aria-label={title}
       >
-        <Link
-          href={`/product/${product.id}`}
-          className="relative block h-48 overflow-hidden bg-black/50"
-        >
-          {cover ? (
-            <img
-              src={cover}
-              alt={`${title} — ${tp("imageAlt")}`}
-              loading="lazy"
-              className={cn(
-                "size-full object-cover transition-transform duration-500 group-hover:scale-105",
-                isSold && "grayscale",
-              )}
-            />
-          ) : (
-            <div className="grid size-full place-items-center text-4xl font-black text-white/10">
-              {title.slice(0, 2)}
-            </div>
+        <span
+          className={cn(
+            "absolute start-4 top-4 z-10 rounded-[6px] px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em]",
+            STATUS_STYLE[product.status],
           )}
+        >
+          {statusLabel}
+        </span>
+        <span className="absolute end-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+          #{product.id.slice(0, 6)}
+        </span>
 
-          {/* legibility scrim: top for the price, bottom for the game label */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/75 via-black/10 to-black/90" />
-
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-            <span className="font-mono text-4xl font-bold leading-none tracking-tight text-primary drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]">
-              {formatPrice(product.price, product.currency, locale)}
-            </span>
-            <span
-              className={cn(
-                "shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold",
-                STATUS_STYLE[product.status],
-              )}
-            >
-              {statusLabel}
-            </span>
-          </div>
-
-          <div className="absolute bottom-3 start-3 flex items-center gap-2">
-            <span className="rounded border border-primary/30 bg-background/70 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-primary">
-              {categoryName ?? tp("category")}
-            </span>
-            {product.featured && (
-              <Star
-                className="size-4 fill-violet-400 text-violet-400 drop-shadow-[0_0_6px_rgb(139_92_246/0.8)]"
-                aria-label="featured"
-              />
+        {cover ? (
+          <img
+            src={cover}
+            alt={`${title} — ${tp("imageAlt")}`}
+            loading="lazy"
+            className={cn(
+              "size-full rounded-[14px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+              isSold && "grayscale",
             )}
+          />
+        ) : (
+          <div className="grid size-full place-items-center rounded-[14px] bg-white/[0.03] font-display text-6xl text-white/10">
+            {title.slice(0, 2)}
           </div>
-        </Link>
+        )}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent"
+        />
+      </Link>
 
-        <h3 className="line-clamp-2 px-4 pt-3 text-sm font-black leading-snug sm:text-base">
-          <Link href={`/product/${product.id}`}>{title}</Link>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="eyebrow text-[9px] text-white/35">
+          {categoryName ?? tp("category")}
+        </p>
+        <h3 className="mt-2 line-clamp-2 min-h-[2.8em] text-[15px] font-semibold leading-snug text-white">
+          <Link
+            href={`/product/${product.id}`}
+            className="transition-colors hover:text-primary"
+          >
+            {title}
+          </Link>
         </h3>
 
-        <dl className="mx-4 mt-3 grid grid-cols-2 border-y border-border">
-          <div className="border-e border-border py-2 text-center">
-            <dt className="font-mono text-[8px] uppercase tracking-[0.14em] text-neutral-500">
-              {tp("category")}
-            </dt>
-            <dd className="mt-0.5 truncate text-[11px] font-semibold">
-              {categoryName ?? "—"}
-            </dd>
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/[0.07] pt-4">
+          <div>
+            <p className="font-display text-[1.65rem] leading-none text-white">
+              {formatPrice(product.price, product.currency, locale)}
+            </p>
+            <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.14em] text-white/30">
+              {product.featured ? t("featured") : tp("status")} ·{" "}
+              {statusLabel}
+            </p>
           </div>
-          <div className="py-2 text-center">
-            <dt className="font-mono text-[8px] uppercase tracking-[0.14em] text-neutral-500">
-              {tp("status")}
-            </dt>
-            <dd className="mt-0.5 text-[11px] font-semibold">{statusLabel}</dd>
-          </div>
-        </dl>
-
-        <div className="mt-auto flex items-center gap-2 p-3">
-          {!isSold && whatsappHref ? (
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex-1">
-              <Button size="sm" className="w-full">
+          <div className="flex items-center gap-2">
+            {whatsappHref && !isSold && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tc("whatsapp")}
+                className="grid size-10 place-items-center rounded-[10px] border border-white/12 text-white/70 transition-colors hover:border-primary hover:text-primary"
+              >
                 <MessageCircle className="size-4" aria-hidden />
-                {tc("whatsapp")}
-              </Button>
-            </a>
-          ) : (
-            <Button size="sm" className="flex-1" disabled>
-              {tp("soldOut")}
-            </Button>
-          )}
-          {!isSold && (
-            <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" variant="secondary" aria-label={tc("facebook")}>
-                <FacebookIcon className="size-4" aria-hidden />
-              </Button>
-            </a>
-          )}
-          {!isSold && telHref && (
-            <a href={telHref}>
-              <Button size="sm" variant="secondary" aria-label={tc("call")}>
-                <Phone className="size-4" aria-hidden />
-              </Button>
-            </a>
-          )}
+              </a>
+            )}
+            <Link
+              href={`/product/${product.id}`}
+              aria-label={t("viewAccount")}
+              className="grid size-10 place-items-center rounded-[10px] bg-primary text-white transition-colors hover:bg-[#6570ff]"
+            >
+              <ArrowUpRight className="size-4 rtl:rotate-90" aria-hidden />
+            </Link>
+          </div>
         </div>
-      </article>
-    </TiltCard>
+      </div>
+    </article>
   );
 }

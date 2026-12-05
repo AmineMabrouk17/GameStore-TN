@@ -8,12 +8,20 @@ export default function EmptyState() {
   const te = useTranslations("errors");
 
   return (
-    <div className="glass mx-auto max-w-md rounded-3xl p-10 text-center">
-      <Ghost className="mx-auto size-12 text-primary/60" aria-hidden />
-      <h2 className="mt-4 text-lg font-black">{t("emptyTitle")}</h2>
-      <p className="mt-2 text-sm text-neutral-400">{t("emptySubtitle")}</p>
-      <Link href="/catalog" className="mt-6 inline-block">
-        <Button variant="secondary" size="sm">{te("backHome")}</Button>
+    <div className="mx-auto max-w-xl rounded-[26px] bg-card px-8 py-14 text-center">
+      <span className="mx-auto grid size-16 place-items-center rounded-full border border-white/10 bg-white/[0.03]">
+        <Ghost className="size-8 text-primary" aria-hidden />
+      </span>
+      <h2 className="font-display mt-6 text-3xl uppercase text-white">
+        {t("emptyTitle")}
+      </h2>
+      <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/55">
+        {t("emptySubtitle")}
+      </p>
+      <Link href="/catalog" className="mt-7 inline-block">
+        <Button variant="secondary" size="sm">
+          {te("backHome")}
+        </Button>
       </Link>
     </div>
   );

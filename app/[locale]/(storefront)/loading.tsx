@@ -7,46 +7,39 @@ export default async function StorefrontLoading() {
 
   return (
     <div
-      className="space-y-24 pb-24"
+      className="pb-10"
       role="status"
       aria-label={tc("loading")}
       aria-busy="true"
     >
-      <section className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:px-6 sm:py-32">
-        <div className="mx-auto flex max-w-xl flex-col items-center gap-6">
-          <Skeleton className="h-7 w-64 rounded-full" />
-          <div className="w-full space-y-3">
-            <Skeleton className="mx-auto h-12 w-full max-w-md" />
-            <Skeleton className="mx-auto h-12 w-2/3" />
-          </div>
-          <div className="w-full space-y-2.5">
-            <Skeleton className="mx-auto h-4 w-full max-w-lg" />
-            <Skeleton className="mx-auto h-4 w-4/5 max-w-md" />
-          </div>
-          <div className="mt-2 flex gap-3">
-            <Skeleton className="h-12 w-40 rounded-xl" />
-            <Skeleton className="h-12 w-40 rounded-xl" />
-          </div>
-          <div className="mx-auto mt-8 grid w-full max-w-xl grid-cols-3 gap-3">
-            {[0, 1, 2].map((item) => (
-              <Skeleton key={item} className="h-24 rounded-2xl" />
-            ))}
-          </div>
+      <section className="section-shell pt-16 text-center">
+        <Skeleton className="mx-auto h-7 w-56 rounded-full" />
+        <div className="mx-auto mt-8 max-w-3xl space-y-4">
+          <Skeleton className="mx-auto h-16 w-full sm:h-24" />
+          <Skeleton className="mx-auto h-16 w-4/5 sm:h-24" />
         </div>
+        <div className="mx-auto mt-6 max-w-xl space-y-3">
+          <Skeleton className="mx-auto h-4 w-full" />
+          <Skeleton className="mx-auto h-4 w-3/4" />
+        </div>
+        <div className="mt-8 flex justify-center gap-3">
+          <Skeleton className="h-12 w-40 rounded-[10px]" />
+          <Skeleton className="h-12 w-32 rounded-[10px]" />
+        </div>
+        <Skeleton className="mx-auto mt-16 h-[300px] w-full max-w-4xl rounded-t-[280px]" />
       </section>
 
-      <section className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 px-4 sm:px-6">
-        {[0, 1, 2, 3, 4].map((item) => (
-          <Skeleton key={item} className="h-10 w-32 rounded-full" />
-        ))}
+      <section className="section-shell mt-24 grid gap-4 lg:grid-cols-12">
+        <Skeleton className="h-[380px] rounded-[26px] lg:col-span-6" />
+        <Skeleton className="h-[380px] rounded-[26px] lg:col-span-6" />
+        <Skeleton className="h-[240px] rounded-[26px] lg:col-span-4" />
+        <Skeleton className="h-[240px] rounded-[26px] lg:col-span-4" />
+        <Skeleton className="h-[240px] rounded-[26px] lg:col-span-4" />
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex items-center justify-between gap-4">
-          <Skeleton className="h-9 w-56" />
-          <Skeleton className="hidden h-8 w-28 rounded-md sm:block" />
-        </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="section-shell mt-24">
+        <Skeleton className="h-10 w-64" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((item) => (
             <ProductCardSkeleton key={item} />
           ))}

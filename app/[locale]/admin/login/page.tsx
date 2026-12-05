@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { Gamepad2, Loader2, LogIn, ShieldAlert } from "lucide-react";
+import { Loader2, LogIn, ShieldAlert } from "lucide-react";
+import Brand from "@/components/Brand";
 import { useRouter } from "@/i18n/navigation";
 import { Button, Card, CardContent, Input, Label } from "@/components/ui";
 import { api, ApiError } from "@/lib/client-api";
@@ -68,22 +69,26 @@ export default function AdminLoginPage() {
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4">
       <div className="grid-background absolute inset-0" aria-hidden />
-      <div className="absolute start-1/4 top-1/4 size-72 rounded-full bg-primary/15 blur-[110px]" aria-hidden />
-      <div className="absolute bottom-1/4 end-1/4 size-72 rounded-full bg-magenta/10 blur-[110px]" aria-hidden />
+      <div className="absolute start-1/4 top-1/4 size-72 rounded-full bg-primary/20 blur-[110px]" aria-hidden />
+      <div className="absolute bottom-1/4 end-1/4 size-72 rounded-full bg-primary/10 blur-[110px]" aria-hidden />
 
       <motion.div
         animate={error ? { x: [0, -12, 12, -8, 8, -4, 0] } : { x: 0 }}
         transition={{ duration: 0.45 }}
         className="relative w-full max-w-sm"
       >
-        <Card className="glass glow-cyan border-white/10">
+        <Card className="border-white/[0.07] bg-card shadow-[0_40px_120px_-40px_#000]">
           <CardContent className="p-8">
             <div className="mb-8 text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/15 glow-cyan">
-                <Gamepad2 className="size-7 text-primary" aria-hidden />
-              </span>
-              <h1 className="mt-4 text-2xl font-black">{t("loginTitle")}</h1>
-              <p className="mt-1 text-sm text-neutral-400">{t("loginSubtitle")}</p>
+              <div className="flex justify-center">
+                <Brand />
+              </div>
+              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+                {t("loginSubtitle")}
+              </p>
+              <h1 className="font-display mt-6 text-3xl uppercase text-white">
+                {t("loginTitle")}
+              </h1>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -115,7 +120,7 @@ export default function AdminLoginPage() {
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 text-sm font-bold text-rose-300" role="alert">
+                <p className="flex items-center gap-2 text-sm font-bold text-danger" role="alert">
                   <ShieldAlert className="size-4 shrink-0" aria-hidden />
                   {t("invalidCredentials")}
                 </p>

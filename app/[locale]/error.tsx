@@ -23,26 +23,24 @@ export default function LocaleError({ error, reset }: LocaleErrorProps) {
     <main className="relative flex min-h-dvh flex-col items-center justify-center gap-6 overflow-hidden px-6 py-20 text-center">
       <div className="grid-background absolute inset-0" aria-hidden />
       <div
-        className="absolute -top-24 start-1/4 size-80 rounded-full bg-danger/15 blur-[120px]"
-        aria-hidden
-      />
-      <div
-        className="absolute bottom-1/4 end-1/4 size-72 rounded-full bg-primary/15 blur-[120px]"
+        className="absolute -top-24 start-1/4 size-80 rounded-full bg-primary/20 blur-[120px]"
         aria-hidden
       />
 
-      <span className="glass relative grid size-16 place-items-center rounded-2xl glow-magenta motion-safe:animate-pulse-glow">
-        <TriangleAlert className="size-8 text-accent" aria-hidden />
+      <span className="relative grid size-16 place-items-center rounded-[18px] bg-primary text-white">
+        <TriangleAlert className="size-8" aria-hidden />
       </span>
 
-      <h1 className="relative text-3xl font-black sm:text-4xl">
-        <span className="text-gradient">{t("errorTitle")}</span>
+      <h1 className="font-display relative max-w-2xl text-3xl uppercase leading-tight text-white sm:text-5xl">
+        {t("errorTitle")}
       </h1>
-      <p className="relative max-w-md text-neutral-300">{t("genericError")}</p>
+      <p className="relative max-w-md text-sm leading-relaxed text-white/50">
+        {t("genericError")}
+      </p>
 
       <div className="relative flex flex-wrap items-center justify-center gap-3">
-        <Button size="lg" className="glow-cyan" onClick={reset}>
-          <RotateCcw className="size-5" aria-hidden />
+        <Button size="lg" onClick={reset}>
+          <RotateCcw className="size-4" aria-hidden />
           {tc("retry")}
         </Button>
         <Link href="/">

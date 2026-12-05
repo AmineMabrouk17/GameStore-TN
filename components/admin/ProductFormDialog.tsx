@@ -272,7 +272,7 @@ export default function ProductFormDialog({
                 onChange={(event) => updateField("title_ar", event.target.value)}
                 required
               />
-              {fieldError("title_ar") && <p className="text-xs text-rose-300">{fieldError("title_ar")}</p>}
+              {fieldError("title_ar") && <p className="text-xs text-danger">{fieldError("title_ar")}</p>}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="title_fr">{t("title")} (FR)</Label>
@@ -283,7 +283,7 @@ export default function ProductFormDialog({
                 onChange={(event) => updateField("title_fr", event.target.value)}
                 required
               />
-              {fieldError("title_fr") && <p className="text-xs text-rose-300">{fieldError("title_fr")}</p>}
+              {fieldError("title_fr") && <p className="text-xs text-danger">{fieldError("title_fr")}</p>}
             </div>
 
             <div className="space-y-1.5">
@@ -333,7 +333,7 @@ export default function ProductFormDialog({
                 ))}
               </Select>
               {fieldError("category_id") && (
-                <p className="text-xs text-rose-300">{fieldError("category_id")}</p>
+                <p className="text-xs text-danger">{fieldError("category_id")}</p>
               )}
             </div>
             <div className="space-y-1.5">
@@ -396,7 +396,7 @@ export default function ProductFormDialog({
                 onChange={(event) => updateField("price", event.target.value)}
                 required
               />
-              {fieldError("price") && <p className="text-xs text-rose-300">{fieldError("price")}</p>}
+              {fieldError("price") && <p className="text-xs text-danger">{fieldError("price")}</p>}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="status">{t("status")}</Label>
@@ -421,9 +421,9 @@ export default function ProductFormDialog({
                 type="checkbox"
                 checked={form.featured}
                 onChange={(event) => updateField("featured", event.target.checked)}
-                className="size-4 accent-violet-500"
+                className="size-4 accent-primary"
               />
-              <Star className="size-4 fill-violet-400 text-violet-400" aria-hidden />
+              <Star className="size-4 fill-primary text-primary" aria-hidden />
               {t("featured")}
             </label>
           </div>
@@ -463,7 +463,7 @@ export default function ProductFormDialog({
                   {uploadingIndex === index ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden />
                   ) : (
-                    <Upload className="size-4 text-emerald-300" aria-hidden />
+                    <Upload className="size-4 text-success" aria-hidden />
                   )}
                 </Button>
                 <Button
@@ -473,7 +473,7 @@ export default function ProductFormDialog({
                   aria-label={t("delete")}
                   onClick={() => setImages((prev) => prev.filter((_, i) => i !== index))}
                 >
-                  <Trash2 className="size-4 text-rose-300" aria-hidden />
+                  <Trash2 className="size-4 text-danger" aria-hidden />
                 </Button>
               </div>
             ))}
@@ -495,7 +495,7 @@ export default function ProductFormDialog({
                 {t("addImage")}
               </Button>
             )}
-            {fieldError("images") && <p className="text-xs text-rose-300">{fieldError("images")}</p>}
+            {fieldError("images") && <p className="text-xs text-danger">{fieldError("images")}</p>}
           </div>
 
           <DialogFooter className="gap-2">

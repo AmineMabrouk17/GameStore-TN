@@ -14,22 +14,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  default:
-    "bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:brightness-105 hover:shadow-lg hover:shadow-primary/30",
-  secondary:
-    "border border-white/10 bg-white/[0.07] text-foreground backdrop-blur-md hover:bg-white/[0.12]",
+  default: "bg-primary text-primary-foreground hover:bg-[#6370ff]",
+  secondary: "bg-white text-[#000312] hover:bg-white/90",
   outline:
-    "border border-primary/50 bg-transparent text-primary hover:bg-primary/10 hover:shadow-[0_0_16px_rgb(34_211_238/0.25)]",
-  ghost: "text-muted-foreground hover:bg-white/[0.06] hover:text-foreground",
-  destructive:
-    "bg-linear-to-r from-danger to-accent text-white shadow-md shadow-rose-500/25 hover:brightness-110",
+    "border border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-white/[0.06]",
+  ghost: "text-white/60 hover:bg-white/[0.06] hover:text-white",
+  destructive: "bg-danger text-white hover:bg-[#ff6b7b]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 rounded-md px-3 text-xs",
-  default: "h-10 rounded-lg px-5 text-sm",
-  lg: "h-12 rounded-xl px-8 text-base",
-  icon: "size-10 rounded-lg",
+  sm: "h-9 rounded-[10px] px-4 text-xs",
+  default: "h-11 rounded-[10px] px-5 text-[13px]",
+  lg: "h-12 rounded-[10px] px-6 text-sm",
+  icon: "size-11 rounded-[10px]",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -40,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       className={cn(
-        "relative inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-all duration-200 select-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-all duration-200 select-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         variantClasses[variant],
         sizeClasses[size],
         className,

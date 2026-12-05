@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, BadgeCheck, CalendarDays, MessageCircle, Phone, Tag } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CalendarDays,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Tag,
+} from "lucide-react";
 import FacebookIcon from "@/components/FacebookIcon";
 import { Link } from "@/i18n/navigation";
 import { getDb } from "@/lib/db";
@@ -9,8 +17,10 @@ import { getById, list as listProducts } from "@/lib/repositories/products";
 import { formatDate, formatPrice } from "@/lib/format";
 import { buildTelUrl, buildWhatsappUrl } from "@/lib/whatsapp";
 import { FACEBOOK_PAGE_URL } from "@/lib/facebook";
-import { Badge, Button, Separator } from "@/components/ui";
+import { Badge, Button } from "@/components/ui";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerGroup } from "@/components/animations/StaggerGroup";
+import { StaggerItem } from "@/components/animations/StaggerItem";
 import ProductGallery from "@/components/storefront/ProductGallery";
 import ProductCard from "@/components/storefront/ProductCard";
 import type { Locale } from "@/types";
@@ -75,6 +85,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const locale = (rawLocale === "fr" ? "fr" : "ar") as Locale;
   const t = await getTranslations("catalog");
   const tp = await getTranslations("product");
+  const tl = await getTranslations("landing");
   const tc = await getTranslations("common");
 
   const product = await loadProduct(id);
@@ -99,119 +110,162 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     : tp("category");
 
   const isSold = product.status === "SOLD";
+  const isReserved = product.status === "RESERVED";
   const whatsappHref = buildWhatsappUrl(product, locale);
   const telHref = buildTelUrl();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="section-shell py-10 sm:py-14">
       <Link
         href="/catalog"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-neutral-400 transition-colors hover:text-primary"
+        className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 transition-colors hover:text-primary"
       >
-        <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+        <ArrowRight
+          className="size-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5 rtl:rotate-0 rtl:group-hover:translate-x-0.5"
+          aria-hidden
+        />
         {tp("backToCatalog")}
       </Link>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <FadeIn>
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1.03fr_0.97fr] lg:gap-10">
+        <FadeIn y={18}>
           <ProductGallery images={product.images} title={title} />
         </FadeIn>
 
-        <FadeIn delay={0.1}>
+        <FadeIn delay={0.08} y={18}>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={isSold ? "danger" : product.status === "RESERVED" ? "warning" : "success"}>
-              {isSold ? t("sold") : product.status === "RESERVED" ? t("reserved") : t("available")}
+            <Badge
+              variant={isSold ? "danger" : isReserved ? "warning" : "success"}
+            >
+              {isSold ? t("sold") : isReserved ? t("reserved") : t("available")}
             </Badge>
             <Badge variant="secondary">
-              <Tag className="me-1 size-3" aria-hidden />
+              <Tag className="size-3" aria-hidden />
               {categoryName}
             </Badge>
-            {product.featured && <Badge variant="featured">★</Badge>}
+            {product.featured && <Badge variant="featured">★ {t("featured")}</Badge>}
           </div>
 
-          <h1 className="mt-4 text-3xl font-black leading-tight sm:text-4xl">{title}</h1>
+          <p className="eyebrow mt-6">#{product.id}</p>
+          <h1 className="font-display mt-3 text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-[1.02] text-white">
+            {title}
+          </h1>
 
-          <p className="mt-4 text-4xl font-black text-primary rounded-xl inline-block px-2">
-            {formatPrice(product.price, product.currency, locale)}
-          </p>
+          <div className="mt-6 flex items-end gap-4">
+            <p className="font-display text-[clamp(2.6rem,5vw,4rem)] leading-none text-primary">
+              {formatPrice(product.price, product.currency, locale)}
+            </p>
+            <span className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+              {product.currency}
+            </span>
+          </div>
 
-          <Separator className="my-6" />
-
-          <dl className="space-y-3 text-sm">
-            <div className="flex items-center justify-between gap-4">
-              <dt className="font-bold text-neutral-400">{tp("status")}</dt>
-              <dd className="font-black">{isSold ? t("sold") : t("available")}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <dt className="font-bold text-neutral-400">{tp("category")}</dt>
-              <dd className="font-black">{categoryName}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <dt className="flex items-center gap-1.5 font-bold text-neutral-400">
-                <CalendarDays className="size-4" aria-hidden />
-                {tp("addedOn")}
-              </dt>
-              <dd className="font-black">{formatDate(product.created_at, locale)}</dd>
-            </div>
-          </dl>
-
-          <Separator className="my-6" />
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {!isSold && (
-              <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <Button size="lg" className="w-full">
-                  <FacebookIcon className="size-5" aria-hidden />
-                  {tp("contactFacebook")}
+          <div className="mt-8 flex flex-col gap-3">
+            {!isSold && whatsappHref && (
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="group w-full">
+                  <MessageCircle className="size-4" aria-hidden />
+                  {tp("contactWhatsapp")}
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                    aria-hidden
+                  />
                 </Button>
               </a>
             )}
-            {!isSold && whatsappHref && (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <Button size="lg" variant="outline" className="w-full">
-                  <MessageCircle className="size-5" aria-hidden />
-                  {tp("contactWhatsapp")}
+            {!isSold && (
+              <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="secondary" className="w-full">
+                  <FacebookIcon className="size-4" aria-hidden />
+                  {tp("contactFacebook")}
                 </Button>
               </a>
             )}
             {!isSold && telHref && (
               <a href={telHref}>
-                <Button size="lg" variant="outline" aria-label={tc("call")}>
-                  <Phone className="size-5" aria-hidden />
+                <Button size="lg" variant="outline" className="w-full">
+                  <Phone className="size-4" aria-hidden />
+                  {tc("call")}
                 </Button>
               </a>
             )}
             {isSold && (
-              <div className="glass flex flex-1 items-center justify-center gap-2 rounded-xl py-4 text-lg font-black text-rose-300">
-                <BadgeCheck className="size-5" aria-hidden />
+              <div className="flex items-center justify-center gap-2 rounded-[10px] border border-danger/30 bg-danger/10 py-3.5 text-sm font-semibold text-danger">
+                <BadgeCheck className="size-4" aria-hidden />
                 {tp("soldOut")}
               </div>
             )}
           </div>
+
+          <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-white/35">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+            {tl("trust3Desc")}
+          </p>
+
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <div className="rounded-[18px] bg-card p-4">
+              <p className="eyebrow flex items-center gap-1.5 text-[9px]">
+                <CalendarDays className="size-3" aria-hidden />
+                {tp("addedOn")}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-white">
+                {formatDate(product.created_at, locale)}
+              </p>
+            </div>
+            <div className="rounded-[18px] bg-card p-4">
+              <p className="eyebrow flex items-center gap-1.5 text-[9px]">
+                <Tag className="size-3" aria-hidden />
+                {tp("category")}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-white">{categoryName}</p>
+            </div>
+          </div>
         </FadeIn>
       </div>
 
-      <section className="mt-14 max-w-3xl">
-        <h2 className="text-xl font-black">{tp("description")}</h2>
-        {description ? (
-          <p className="glass mt-4 whitespace-pre-line rounded-2xl p-6 text-sm leading-relaxed text-neutral-200">
-            {description}
-          </p>
-        ) : (
-          <p className="glass mt-4 rounded-2xl p-6 text-sm leading-relaxed text-neutral-400">
-            {tp("noDescription")}
-          </p>
-        )}
+      <section className="mt-16 grid gap-8 lg:grid-cols-[0.36fr_0.64fr]">
+        <FadeIn>
+          <p className="eyebrow">{tp("description")}</p>
+          <h2 className="font-display mt-3 text-[clamp(1.9rem,3.4vw,2.8rem)] uppercase leading-none text-white">
+            {tp("specs")}
+          </h2>
+        </FadeIn>
+        <FadeIn delay={0.08}>
+          <div className="rounded-[26px] bg-card p-7 sm:p-9">
+            {description ? (
+              <p className="whitespace-pre-line text-sm leading-relaxed text-white/65 sm:text-[15px]">
+                {description}
+              </p>
+            ) : (
+              <p className="text-sm leading-relaxed text-white/45">{tp("noDescription")}</p>
+            )}
+          </div>
+        </FadeIn>
       </section>
 
       {related.length > 0 && (
         <section className="mt-20">
-          <h2 className="text-2xl font-black">{tp("related")}</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => (
-              <ProductCard key={item.id} product={item} />
-            ))}
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{tl("featuredEyebrow")}</p>
+              <h2 className="font-display mt-2 text-[clamp(1.9rem,3.5vw,2.8rem)] uppercase leading-none text-white">
+                {tp("related")}
+              </h2>
+            </div>
+            <Link
+              href="/catalog"
+              className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-primary sm:inline"
+            >
+              {tp("backToCatalog")}
+            </Link>
           </div>
+          <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item) => (
+              <StaggerItem key={item.id}>
+                <ProductCard product={item} />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </section>
       )}
     </div>

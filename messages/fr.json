@@ -25,7 +25,13 @@
     "statsCategories": "catégories de jeux",
     "statsSold": "ventes réussies",
     "viewAccount": "Voir le compte",
-    "buyWhatsapp": "Acheter sur WhatsApp"
+    "buyWhatsapp": "Acheter sur WhatsApp",
+    "liveStock": "EN STOCK",
+    "stockNote": "STOCK MIS À JOUR PAR LA BOUTIQUE",
+    "ctaWhatsapp": "WhatsApp",
+    "readyForHandover": "prêts pour la remise",
+    "featured": "COMPTE EN VEDETTE",
+    "featuredHint": "cliquez pour voir le compte"
   },
   "catalog": {
     "title": "Comptes disponibles",
@@ -52,7 +58,10 @@
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
     "emptyTitle": "Aucun résultat",
-    "emptySubtitle": "Élargissez vos critères ou revenez plus tard — de nouveaux comptes arrivent régulièrement."
+    "emptySubtitle": "Élargissez vos critères ou revenez plus tard — de nouveaux comptes arrivent régulièrement.",
+    "featured": "En vedette",
+    "viewAccount": "Voir le compte",
+    "marketEyebrow": "LA BOUTIQUE"
   },
   "product": {
     "specs": "Caractéristiques",
@@ -76,14 +85,19 @@
     "step2Title": "Contactez-nous",
     "step2Desc": "Chaque annonce affiche des liens directs vers notre page Facebook et WhatsApp : posez vos questions et vérifiez les détails avant de payer.",
     "step3Title": "Payez et récupérez",
-    "step3Desc": "Convenez du paiement en dinars avec le vendeur et recevez vos identifiants directement, en toute sécurité."
+    "step3Desc": "Convenez du paiement en dinars avec le vendeur et recevez vos identifiants directement, en toute sécurité.",
+    "eyebrow": "COMMENT ÇA MARCHE",
+    "headingA": "TROIS ÉTAPES",
+    "headingB": "ET C'EST PARTI !"
   },
   "footer": {
     "tagline": "La marketplace tunisienne des comptes gaming — des transactions sûres à prix accessible.",
     "categories": "Catégories",
     "links": "Liens utiles",
     "rights": "Tous droits réservés",
-    "madeIn": "Fait avec passion en Tunisie"
+    "madeIn": "Fait avec passion en Tunisie",
+    "bigLine1": "DU BROWSING AU JEU",
+    "bigLine2": "ÉCRIVEZ VOTRE HISTOIRE."
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -171,5 +185,57 @@
     "ctaTitle": "Une question ? Contactez-nous maintenant",
     "ctaSubtitle": "L'équipe GameStore TN est disponible sur Facebook et WhatsApp pour répondre à toutes vos questions et vous aider à trouver le compte qui vous convient.",
     "ctaFacebook": "Visitez notre page Facebook"
+  },
+  "landing": {
+    "bentoEyebrow": "LA SÉLECTION",
+    "bentoTitleLine1": "LÀ OÙ LA PASSION DU GAMING",
+    "bentoTitleLine2": "RENCONTRE DE VRAIS COMPTES",
+    "bentoSubtitle": "De Free Fire à PES, PUBG, Valorant et Steam — choisissez votre jeu, parcourez les comptes disponibles et discutez directement sur WhatsApp.",
+    "bentoOwnTitle": "CHOISISSEZ VOTRE JEU",
+    "bentoOwnDesc": "Toutes les catégories au même endroit, avec des comptes sélectionnés et des prix en dinars. Cliquez sur un jeu pour voir ce qui est disponible.",
+    "bentoLiveTitle": "NOUVEAUX COMPTES",
+    "bentoLiveDesc": "Chaque nouveau compte apparaît ici dès sa mise en ligne. Dès qu'une annonce vous plaît, réservez-la sur WhatsApp.",
+    "bentoLiveLabel": "EN STOCK",
+    "bentoViewAll": "Voir tous les comptes",
+    "bentoVerifiedTitle": "ANNONCES VÉRIFIÉES",
+    "bentoVerifiedDesc": "Chaque compte est vérifié et photographié avant sa mise en ligne.",
+    "bentoHandoverTitle": "REMISE SUR WHATSAPP",
+    "bentoHandoverDesc": "Pas de bot, pas d'intermédiaire : vous parlez à une vraie personne et recevez le compte après paiement.",
+    "bentoLocalTitle": "PRIX EN DINARS",
+    "bentoLocalDesc": "D17, Flouci, Sobflous, espèces ou en main propre — comme vous préférez.",
+    "bentoChatUser": "Bonjour, je veux en savoir plus sur ce compte",
+    "bentoChatSeller": "Bien sûr ! Voici tous les détails. Après paiement, on vous remet l'accès.",
+    "featuredEyebrow": "NOUVEAUTÉS",
+    "featuredTitle": "DERNIERS COMPTES",
+    "trustEyebrow": "POURQUOI GAMESTORE TN",
+    "trustTitleA": "ACHETEZ, JOUEZ,",
+    "trustTitleB": "DOMINEZ.",
+    "trustSubtitle": "Une boutique tunisienne de comptes gaming bâtie sur la confiance : vous voyez ce que vous achetez, vous parlez à un humain et vous payez comme vous voulez.",
+    "trust1Title": "VÉRIFIÉ AVANT PUBLICATION",
+    "trust1Desc": "Le compte, ses détails et ses captures sont contrôlés avant sa mise en ligne.",
+    "trust2Title": "REMISE HUMAINE",
+    "trust2Desc": "Chaque vente se termine dans une vraie conversation WhatsApp — posez vos questions avant de payer.",
+    "trust3Title": "PAIEMENT LOCAL",
+    "trust3Desc": "D17, Flouci, Sobflous, espèces ou en main propre. Les prix sont en dinars tunisiens.",
+    "trust4Title": "STOCK HONNÊTE",
+    "trust4Desc": "Un compte vendu reste visible avec le badge « Vendu » — on ne le supprime pas pour vous induire en erreur.",
+    "faqEyebrow": "QUESTIONS FRÉQUENTES",
+    "faqTitleA": "TOUT CE QUE VOUS",
+    "faqTitleB": "DEVEZ SAVOIR",
+    "faq1Q": "Comment acheter un compte ?",
+    "faq1A": "Parcourez la boutique, ouvrez le compte qui vous intéresse et cliquez sur WhatsApp. On convient des détails et du paiement ensemble ; après paiement, vous recevez l'accès au compte.",
+    "faq2Q": "Quels moyens de paiement acceptez-vous ?",
+    "faq2A": "D17, Flouci, Sobflous, espèces ou en main propre, selon ce qui vous arrange. Les prix sont en dinars tunisiens, Steam en euros.",
+    "faq3Q": "Le compte est-il garanti ?",
+    "faq3A": "Chaque annonce décrit le compte, le rang et les skins. Avant de payer, demandez plus de captures et de détails sur WhatsApp.",
+    "faq4Q": "Pourquoi les comptes vendus restent-ils visibles ?",
+    "faq4A": "Pour garder un stock honnête : un compte vendu reçoit le badge « Vendu » et reste affiché. Vous savez ainsi ce qui est disponible et ce qui est parti.",
+    "faq5Q": "Puis-je vendre mon compte ?",
+    "faq5A": "Oui, contactez-nous sur WhatsApp. On vérifie le compte et les détails, on s'accorde sur le prix, puis on le publie.",
+    "moreTitleA": "UNE AUTRE QUESTION ?",
+    "moreTitleB": "ON EST SUR WHATSAPP",
+    "moreCta": "Discuter sur WhatsApp",
+    "featuredCta": "Voir tous les comptes",
+    "moreSubtitle": "L'équipe répond à toutes vos questions avant que vous choisissiez votre compte."
   }
 }

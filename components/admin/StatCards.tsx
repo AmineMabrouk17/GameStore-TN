@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Clock, PackageCheck, PackageX, Layers } from "lucide-react";
+import { Clock, PackageCheck, PackageX, Layers, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface ProductStats {
@@ -23,9 +23,9 @@ const CARDS: {
   accent: string;
 }[] = [
   { key: "total", labelKey: "totalProducts", icon: Layers, accent: "text-primary" },
-  { key: "available", labelKey: "available", icon: PackageCheck, accent: "text-emerald-300" },
-  { key: "reserved", labelKey: "reserved", icon: Clock, accent: "text-amber-300" },
-  { key: "sold", labelKey: "sold", icon: PackageX, accent: "text-rose-300" },
+  { key: "available", labelKey: "available", icon: PackageCheck, accent: "text-success" },
+  { key: "reserved", labelKey: "reserved", icon: Clock, accent: "text-warning" },
+  { key: "sold", labelKey: "sold", icon: PackageX, accent: "text-danger" },
 ];
 
 export default function StatCards({ stats }: StatCardsProps) {
@@ -34,16 +34,22 @@ export default function StatCards({ stats }: StatCardsProps) {
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {CARDS.map((card) => (
-        <div key={card.key} className="glass rounded-2xl p-5">
-          <card.icon className={cn("size-6", card.accent)} aria-hidden />
-          <p className="mt-3 text-3xl font-black">{stats[card.key]}</p>
-          <p className="mt-1 text-xs font-bold uppercase tracking-wide text-neutral-400">
+        <div key={card.key} className="rounded-[20px] bg-card p-5">
+          <card.icon className={cn("size-5", card.accent)} aria-hidden />
+          <p className="font-display mt-4 text-4xl leading-none text-white">
+            {stats[card.key]}
+          </p>
+          <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
             {t(card.labelKey)}
           </p>
         </div>
       ))}
-      <div className="glass col-span-2 rounded-2xl p-5 lg:col-span-4">
-        <span className="text-sm font-bold text-violet-300">★ {t("featured")}: {stats.featured}</span>
+      <div className="col-span-2 flex items-center justify-between gap-4 rounded-[20px] bg-primary px-5 py-4 lg:col-span-4">
+        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80">
+          <Star className="size-3.5 fill-white text-white" aria-hidden />
+          {t("featured")}
+        </span>
+        <span className="font-display text-2xl leading-none text-white">{stats.featured}</span>
       </div>
     </div>
   );
