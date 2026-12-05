@@ -6,57 +6,52 @@ export default async function ProductLoading() {
 
   return (
     <div
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6"
+      className="section-shell py-10 sm:py-14"
       role="status"
       aria-label={tc("loading")}
       aria-busy="true"
     >
       <Skeleton className="h-4 w-32" />
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1.03fr_0.97fr] lg:gap-10">
         <div>
-          <Skeleton className="aspect-[4/3] rounded-2xl" />
+          <Skeleton className="aspect-[4/3] rounded-[26px]" />
           <div className="mt-3 flex gap-2">
             {[0, 1, 2].map((item) => (
-              <Skeleton key={item} className="aspect-[4/3] w-20 shrink-0 rounded-lg" />
+              <Skeleton key={item} className="aspect-[4/3] w-20 shrink-0 rounded-[10px]" />
             ))}
           </div>
         </div>
 
         <div>
           <div className="flex gap-2">
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <Skeleton className="h-6 w-24 rounded-full" />
+            <Skeleton className="h-6 w-20 rounded-[6px]" />
+            <Skeleton className="h-6 w-24 rounded-[6px]" />
           </div>
-          <Skeleton className="mt-5 h-10 w-full max-w-md" />
-          <Skeleton className="mt-6 h-11 w-40 rounded-xl" />
-          <Skeleton className="my-8 h-px w-full" />
-          <dl className="space-y-4">
-            {[0, 1, 2].map((item) => (
-              <div key={item} className="flex items-center justify-between gap-4">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-4 w-32" />
-              </div>
-            ))}
-          </dl>
-          <Skeleton className="my-8 h-px w-full" />
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Skeleton className="h-12 flex-1 rounded-xl" />
-            <Skeleton className="h-12 flex-1 rounded-xl" />
+          <Skeleton className="mt-6 h-4 w-24" />
+          <Skeleton className="mt-3 h-16 w-full" />
+          <Skeleton className="mt-6 h-14 w-48" />
+          <div className="mt-8 flex flex-col gap-3">
+            <Skeleton className="h-12 w-full rounded-[10px]" />
+            <Skeleton className="h-12 w-full rounded-[10px]" />
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <Skeleton className="h-24 rounded-[18px]" />
+            <Skeleton className="h-24 rounded-[18px]" />
           </div>
         </div>
       </div>
 
-      <section className="mt-14 max-w-3xl">
-        <Skeleton className="h-7 w-36" />
-        <Skeleton className="mt-4 h-32 rounded-2xl" />
+      <section className="mt-16 grid gap-8 lg:grid-cols-[0.36fr_0.64fr]">
+        <Skeleton className="h-14 w-48" />
+        <Skeleton className="h-40 rounded-[26px]" />
       </section>
 
       <section className="mt-20">
         <Skeleton className="h-8 w-48" />
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }, (_, item) => (
-            <Skeleton key={item} className="aspect-[4/5] rounded-2xl" />
+            <Skeleton key={item} className="aspect-[4/5] rounded-[26px]" />
           ))}
         </div>
       </section>

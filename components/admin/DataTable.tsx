@@ -85,7 +85,7 @@ export default function DataTable({
               className={cn(
                 "rounded-full px-4 py-1.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                 tab === item.value
-                  ? "bg-primary text-neutral-950 glow-cyan"
+                  ? "bg-primary text-white"
                   : "bg-white/5 text-neutral-300 hover:bg-white/10",
               )}
             >
@@ -153,10 +153,10 @@ export default function DataTable({
                         </Link>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 font-black text-cyan-300">
+                    <td className="whitespace-nowrap px-4 py-3 font-display text-lg text-primary">
                       {formatPrice(product.price, product.currency as Currency, locale)}
                     </td>
-                    <td className="px-4 py-3 text-neutral-300">{categoryName}</td>
+                    <td className="px-4 py-3 text-white/55">{categoryName}</td>
                     <td className="px-4 py-3">
                       <Badge variant={STATUS_BADGE[product.status]}>
                         {product.status === "AVAILABLE"
@@ -177,7 +177,7 @@ export default function DataTable({
                           className={cn(
                             "size-4",
                             product.featured &&
-                              "fill-violet-400 text-violet-400 drop-shadow-[0_0_6px_rgb(139_92_246/0.8)]",
+                              "fill-primary text-primary drop-shadow-[0_0_6px_rgb(79_90_240/0.8)]",
                           )}
                         />
                       </Button>
@@ -191,7 +191,7 @@ export default function DataTable({
                             aria-label={t("markSold")}
                             onClick={() => onMarkSold(product)}
                           >
-                            <CheckCircle2 className="size-4 text-emerald-300" aria-hidden />
+                            <CheckCircle2 className="size-4 text-success" aria-hidden />
                           </Button>
                         )}
                         <Button variant="ghost" size="sm" onClick={() => onEdit(product)}>
@@ -204,7 +204,7 @@ export default function DataTable({
                           aria-label={t("delete")}
                           onClick={() => onDelete(product)}
                         >
-                          <Trash2 className="size-4 text-rose-300" aria-hidden />
+                          <Trash2 className="size-4 text-danger" aria-hidden />
                         </Button>
                       </div>
                     </td>
@@ -217,7 +217,7 @@ export default function DataTable({
       )}
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-white/45">
           {tf("pageOf", { page, total: totalPages })}
         </p>
         <div className="flex gap-2">

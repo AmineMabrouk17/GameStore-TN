@@ -222,14 +222,14 @@ export default function DashboardClient() {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-black sm:text-3xl">
-          <span className="text-gradient">{t("dashboard")}</span>
+        <h1 className="font-display text-[clamp(1.9rem,3vw,2.6rem)] uppercase leading-none text-white">
+          {t("dashboard")}
         </h1>
         <div className="flex gap-2">
           <Button variant="secondary" size="sm" onClick={() => void refreshAll()} aria-label={tc("retry")}>
             <RefreshCcw className={loading ? "size-4 animate-spin" : "size-4"} aria-hidden />
           </Button>
-          <Button size="sm" onClick={openCreate} className="glow-cyan">
+          <Button size="sm" onClick={openCreate}>
             <Plus className="size-4" aria-hidden />
             {t("addProduct")}
           </Button>

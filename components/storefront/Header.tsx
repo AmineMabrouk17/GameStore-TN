@@ -2,13 +2,11 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X } from "lucide-react";
-import FacebookIcon from "@/components/FacebookIcon";
+import { ArrowUpRight, MessageCircle, Menu, X } from "lucide-react";
+import Brand from "@/components/Brand";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
-import { Button } from "@/components/ui";
 import { buildGenericWhatsappUrl } from "@/lib/whatsapp";
-import { FACEBOOK_PAGE_URL } from "@/lib/facebook";
 import type { Locale } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -19,36 +17,23 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const t = useTranslations("nav");
-  const tc = useTranslations("common");
   const pathname = usePathname();
   const locale = useLocale() as Locale;
   const [open, setOpen] = useState(false);
 
   const whatsappHref = buildGenericWhatsappUrl(locale);
+  const arrow = (
+    <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:rotate-90" />
+  );
 
   return (
-    <header className="glass sticky top-0 z-50 border-b border-white/10">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-lg font-black tracking-tight"
-          onClick={() => setOpen(false)}
-        >
-          <img
-            src="/logo.png"
-            alt=""
-            aria-hidden
-            className="size-9 rounded-xl object-cover glow-cyan ring-1 ring-white/15"
-          />
-          <span className="flex items-center gap-1.5">
-            GameStore
-            <span className="rounded-[5px] bg-primary px-1.5 text-[0.9em] leading-tight text-primary-foreground">
-              TN
-            </span>
-          </span>
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8">
+        <Link href="/" aria-label="GameStore TN" onClick={() => setOpen(false)}>
+          <Brand />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label={t("menu")}>
+        <nav className="hidden items-center gap-8 md:flex" aria-label={t("menu")}>
           {NAV_ITEMS.map((item) => {
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -57,49 +42,45 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
-                  active
-                    ? "bg-primary/15 text-primary"
-                    : "text-neutral-300 hover:bg-white/5 hover:text-white",
+                  "relative text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+                  active ? "text-white" : "text-white/45 hover:text-white",
                 )}
               >
                 {t(item.key)}
+                {active && (
+                  <span className="absolute -bottom-2 start-0 h-px w-full bg-primary" />
+                )}
               </Link>
             );
           })}
+          <a
+            href={`/${locale}#how-it-works`}
+            className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45 transition-colors hover:text-white"
+          >
+            {t("howItWorks")}
+          </a>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LocaleSwitcher />
-          <a
-            href={FACEBOOK_PAGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:block"
-          >
-            <Button size="sm" variant="secondary" aria-label={tc("facebook")}>
-              <FacebookIcon className="size-4" aria-hidden />
-              <span className="hidden lg:inline">{tc("facebook")}</span>
-            </Button>
-          </a>
           {whatsappHref && (
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:block"
+              className="group hidden items-center gap-2 rounded-[10px] bg-primary px-4 py-2.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#6370ff] sm:inline-flex"
             >
-              <Button size="sm">
-                {tc("whatsapp")}
-              </Button>
+              <MessageCircle className="size-4" aria-hidden />
+              <span className="hidden lg:inline">WhatsApp</span>
+              {arrow}
             </a>
           )}
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-lg text-neutral-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 md:hidden"
+            className="grid size-10 place-items-center rounded-[10px] border border-white/10 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 md:hidden"
             aria-label={open ? t("closeMenu") : t("openMenu")}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -107,18 +88,39 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-white/10 px-4 py-3 md:hidden" aria-label={t("menu")}>
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block rounded-lg px-3 py-2.5 text-sm font-bold text-neutral-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+        <div className="border-t border-white/[0.06] bg-background px-5 pb-8 pt-6 md:hidden">
+          <nav className="flex flex-col" aria-label={t("menu")}>
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-display border-b border-white/[0.07] py-4 text-4xl uppercase text-white transition-colors hover:text-primary"
+                onClick={() => setOpen(false)}
+              >
+                {t(item.key)}
+              </Link>
+            ))}
+            <a
+              href={`/${locale}#how-it-works`}
+              className="font-display border-b border-white/[0.07] py-4 text-4xl uppercase text-white transition-colors hover:text-primary"
               onClick={() => setOpen(false)}
             >
-              {t(item.key)}
-            </Link>
-          ))}
-        </nav>
+              {t("howItWorks")}
+            </a>
+          </nav>
+          {whatsappHref && (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex items-center justify-center gap-2 rounded-[10px] bg-primary px-5 py-3.5 text-sm font-semibold text-white"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              WhatsApp
+              {arrow}
+            </a>
+          )}
+        </div>
       )}
     </header>
   );

@@ -16,20 +16,20 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: "border-primary/40 bg-primary/15 text-cyan-300",
-  secondary: "border-white/10 bg-white/[0.07] text-slate-200",
+  default: "border-primary/40 bg-primary/15 text-[#aab0ff]",
+  secondary: "border-white/10 bg-white/[0.07] text-white/75",
   outline: "border-border bg-transparent text-muted-foreground",
-  success: "border-success/40 bg-success/15 text-emerald-300",
-  warning: "border-warning/40 bg-warning/15 text-amber-300",
-  danger: "border-danger/40 bg-danger/15 text-rose-300",
-  featured: "border-violet/40 bg-violet/15 text-violet-300",
+  success: "border-success/40 bg-success/15 text-success",
+  warning: "border-warning/40 bg-warning/15 text-warning",
+  danger: "border-danger/40 bg-danger/15 text-danger",
+  featured: "border-primary/50 bg-primary/20 text-white",
 };
 
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide",
+        "inline-flex items-center gap-1 rounded-[6px] border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em]",
         variantClasses[variant],
         className,
       )}

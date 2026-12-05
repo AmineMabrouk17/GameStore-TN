@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { Flame } from "lucide-react";
+import { Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerGroup } from "@/components/animations/StaggerGroup";
+import { StaggerItem } from "@/components/animations/StaggerItem";
 import ProductCard from "@/components/storefront/ProductCard";
 import type { ProductWithCategory } from "@/types";
 
@@ -12,27 +13,39 @@ interface FeaturedSectionProps {
 }
 
 export default async function FeaturedSection({ products }: FeaturedSectionProps) {
-  const t = await getTranslations("catalog");
+  const t = await getTranslations("landing");
 
   if (products.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6">
-      <FadeIn className="flex items-center justify-between gap-4">
-        <h2 className="flex items-center gap-2 text-2xl font-black sm:text-3xl">
-          <Flame className="size-6 text-magenta" aria-hidden />
-          {t("title")}
-        </h2>
-        <Link href="/catalog" className="hidden sm:block">
-          <Button variant="ghost" size="sm">
-            {t("apply")} →
-          </Button>
-        </Link>
+    <section className="section-shell mt-20 sm:mt-28">
+      <FadeIn>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow flex items-center gap-2">
+              <Zap className="size-3.5 text-primary" aria-hidden />
+              {t("featuredEyebrow")}
+            </p>
+            <h2 className="font-display mt-3 text-[clamp(2rem,4.4vw,3.4rem)] uppercase leading-none text-white">
+              {t("featuredTitle")} <span className="text-primary">/</span>
+            </h2>
+          </div>
+          <Link href="/catalog">
+            <Button variant="secondary" size="sm" className="group">
+              {t("featuredCta")}
+              <span className="transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                →
+              </span>
+            </Button>
+          </Link>
+        </div>
       </FadeIn>
 
-      <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {products.slice(0, 4).map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <StaggerItem key={product.id}>
+            <ProductCard product={product} />
+          </StaggerItem>
         ))}
       </StaggerGroup>
     </section>

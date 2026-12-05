@@ -21,7 +21,10 @@ export default function Pagination({ page, pageSize, total, query }: PaginationP
   if (totalPages <= 1) return null;
 
   return (
-    <nav className="mt-10 flex items-center justify-center gap-3" aria-label={t("resultsCount", { count: total })}>
+    <nav
+      className="mt-10 flex items-center justify-center gap-3"
+      aria-label={t("resultsCount", { count: total })}
+    >
       {page > 1 ? (
         <Link href={pageHref(query, page - 1)} scroll={false}>
           <Button variant="secondary" size="sm" aria-label={t("previousPage")}>
@@ -36,7 +39,7 @@ export default function Pagination({ page, pageSize, total, query }: PaginationP
         </Button>
       )}
 
-      <span className="text-sm font-bold text-neutral-300">
+      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
         {page} / {totalPages}
       </span>
 

@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { Heart } from "lucide-react";
+import Brand from "@/components/Brand";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/types";
 
@@ -13,68 +13,66 @@ export default function Footer({ categories = [] }: FooterProps) {
   const currentLocale = (useLocale() as Locale) ?? "ar";
 
   return (
-    <footer className="mt-20 border-t border-white/10 bg-black/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-2 text-lg font-black">
-            <img
-              src="/logo.png"
-              alt=""
-              aria-hidden
-              className="size-9 rounded-xl object-cover glow-cyan ring-1 ring-white/15"
-            />
-            GameStore<span className="text-gradient"> TN</span>
-          </div>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-neutral-400">
-            {t("tagline")}
-          </p>
-        </div>
+    <footer className="mt-24 bg-card">
+      <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 sm:py-20">
+        <p className="font-display mx-auto max-w-5xl text-center text-[clamp(2.4rem,5vw,4.6rem)] uppercase leading-[0.98] text-white/20">
+          {t("bigLine1")}
+          <br />
+          {t("bigLine2")}
+        </p>
 
-        <div>
-          <h3 className="text-sm font-black uppercase tracking-wider text-neutral-300">
-            {t("categories")}
-          </h3>
-          <ul className="mt-3 space-y-2 text-sm text-neutral-400">
-            {categories.slice(0, 6).map((category) => (
-              <li key={category.slug}>
+        <div className="mt-12 flex flex-col items-center gap-8">
+          <Brand size="lg" />
+
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45"
+            aria-label={t("links")}
+          >
+            <Link href="/" className="transition-colors hover:text-white">
+              {tn("home")}
+            </Link>
+            <Link href="/catalog" className="transition-colors hover:text-white">
+              {tn("catalog")}
+            </Link>
+            <a
+              href={`/${currentLocale}#how-it-works`}
+              className="transition-colors hover:text-white"
+            >
+              {tn("howItWorks")}
+            </a>
+            <Link
+              href="/admin/dashboard"
+              className="transition-colors hover:text-white"
+            >
+              {tn("admin")}
+            </Link>
+          </nav>
+
+          {categories.length > 0 && (
+            <nav
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/30"
+              aria-label={t("categories")}
+            >
+              {categories.slice(0, 6).map((category) => (
                 <Link
+                  key={category.slug}
                   href={{ pathname: "/catalog", query: { category: category.slug } }}
-                  className="transition-colors hover:text-primary"
+                  className="transition-colors hover:text-white/70"
                 >
                   {currentLocale === "ar" ? category.name_ar : category.name_fr}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+              ))}
+            </nav>
+          )}
 
-        <div>
-          <h3 className="text-sm font-black uppercase tracking-wider text-neutral-300">
-            {t("links")}
-          </h3>
-          <ul className="mt-3 space-y-2 text-sm text-neutral-400">
-            <li>
-              <Link href="/" className="transition-colors hover:text-primary">
-                {tn("home")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/catalog" className="transition-colors hover:text-primary">
-                {tn("catalog")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/admin/dashboard" className="transition-colors hover:text-primary">
-                {tn("admin")}
-              </Link>
-            </li>
-          </ul>
+          <div className="flex flex-col items-center gap-2 text-center text-[11px] uppercase tracking-[0.12em] text-white/25">
+            <p>
+              © {new Date().getFullYear()} GameStore TN — {t("rights")} ·{" "}
+              {t("madeIn")}
+            </p>
+            <p className="text-white/15">Tunisia · الدفع بالدينار · Paiement en dinars</p>
+          </div>
         </div>
-      </div>
-
-      <div className="border-t border-white/5 px-4 py-6 text-center text-xs text-neutral-500">
-        © {new Date().getFullYear()} GameStore TN — {t("rights")} · {t("madeIn")}
-        <Heart className="ms-1 inline size-3 text-magenta" aria-hidden />
       </div>
     </footer>
   );

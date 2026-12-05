@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { RotateCcw, Search } from "lucide-react";
+import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { Button, Input, Select } from "@/components/ui";
 import type { Locale } from "@/types";
@@ -63,71 +63,84 @@ export default function FilterBar({ categories, current }: FilterBarProps) {
   }, [q]);
 
   return (
-    <div className="glass rounded-2xl p-4">
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-        <label className="relative block">
-          <span className="sr-only">{t("searchPlaceholder")}</span>
-          <Search
-            className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400"
-            aria-hidden
-          />
-          <Input
-            value={q}
-            onChange={(event) => setQ(event.target.value)}
-            placeholder={t("searchPlaceholder")}
-            className="ps-9"
-          />
-        </label>
+    <div className="rounded-[26px] bg-card p-4 sm:p-5">
+      <div className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+        <SlidersHorizontal className="size-3.5 text-primary" aria-hidden />
+        {t("filter")}
+      </div>
 
-        <Select
-          aria-label={t("category")}
-          value={current.categorySlug ?? ""}
-          onChange={(event) =>
-            navigate({ categorySlug: event.target.value || undefined })
-          }
-        >
-          <option value="">{t("allCategories")}</option>
-          {categories.map((category) => (
-            <option key={category.slug} value={category.slug}>
-              {locale === "ar" ? category.name_ar : category.name_fr}
-            </option>
-          ))}
-        </Select>
+      <div className="grid gap-3 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <label className="relative block">
+            <span className="sr-only">{t("searchPlaceholder")}</span>
+            <Search
+              className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-white/35"
+              aria-hidden
+            />
+            <Input
+              value={q}
+              onChange={(event) => setQ(event.target.value)}
+              placeholder={t("searchPlaceholder")}
+              className="ps-10"
+            />
+          </label>
+        </div>
 
-        <Select
-          aria-label={t("availability")}
-          value={current.status ?? ""}
-          onChange={(event) => navigate({ status: event.target.value || undefined })}
-        >
-          <option value="">{t("anyStatus")}</option>
-          {STATUS_OPTIONS.map((status) => (
-            <option key={status} value={status}>
-              {status === "AVAILABLE"
-                ? t("available")
-                : status === "RESERVED"
-                  ? t("reserved")
-                  : t("sold")}
-            </option>
-          ))}
-        </Select>
+        <div className="lg:col-span-3">
+          <Select
+            aria-label={t("category")}
+            value={current.categorySlug ?? ""}
+            onChange={(event) =>
+              navigate({ categorySlug: event.target.value || undefined })
+            }
+          >
+            <option value="">{t("allCategories")}</option>
+            {categories.map((category) => (
+              <option key={category.slug} value={category.slug}>
+                {locale === "ar" ? category.name_ar : category.name_fr}
+              </option>
+            ))}
+          </Select>
+        </div>
 
-        <Select
-          aria-label={t("sort")}
-          value={current.sort ?? "newest"}
-          onChange={(event) => navigate({ sort: event.target.value })}
-        >
-          {SORT_OPTIONS.map((sort) => (
-            <option key={sort} value={sort}>
-              {sort === "newest"
-                ? t("sortNewest")
-                : sort === "price_asc"
-                  ? t("sortPriceAsc")
-                  : t("sortPriceDesc")}
-            </option>
-          ))}
-        </Select>
+        <div className="lg:col-span-2">
+          <Select
+            aria-label={t("availability")}
+            value={current.status ?? ""}
+            onChange={(event) => navigate({ status: event.target.value || undefined })}
+          >
+            <option value="">{t("anyStatus")}</option>
+            {STATUS_OPTIONS.map((status) => (
+              <option key={status} value={status}>
+                {status === "AVAILABLE"
+                  ? t("available")
+                  : status === "RESERVED"
+                    ? t("reserved")
+                    : t("sold")}
+              </option>
+            ))}
+          </Select>
+        </div>
 
-        <div className="flex items-center gap-2 lg:col-span-2">
+        <div className="lg:col-span-2">
+          <Select
+            aria-label={t("sort")}
+            value={current.sort ?? "newest"}
+            onChange={(event) => navigate({ sort: event.target.value })}
+          >
+            {SORT_OPTIONS.map((sort) => (
+              <option key={sort} value={sort}>
+                {sort === "newest"
+                  ? t("sortNewest")
+                  : sort === "price_asc"
+                    ? t("sortPriceAsc")
+                    : t("sortPriceDesc")}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <div className="flex items-center gap-2 lg:col-span-4">
           <Input
             type="number"
             inputMode="decimal"
@@ -135,11 +148,9 @@ export default function FilterBar({ categories, current }: FilterBarProps) {
             placeholder={t("min")}
             aria-label={`${t("priceRange")} — ${t("min")}`}
             defaultValue={current.minPrice ?? ""}
-            onBlur={(event) =>
-              navigate({ minPrice: event.target.value || undefined })
-            }
+            onBlur={(event) => navigate({ minPrice: event.target.value || undefined })}
           />
-          <span className="text-neutral-500">—</span>
+          <span className="text-white/25">—</span>
           <Input
             type="number"
             inputMode="decimal"
@@ -147,9 +158,7 @@ export default function FilterBar({ categories, current }: FilterBarProps) {
             placeholder={t("max")}
             aria-label={`${t("priceRange")} — ${t("max")}`}
             defaultValue={current.maxPrice ?? ""}
-            onBlur={(event) =>
-              navigate({ maxPrice: event.target.value || undefined })
-            }
+            onBlur={(event) => navigate({ maxPrice: event.target.value || undefined })}
           />
         </div>
 

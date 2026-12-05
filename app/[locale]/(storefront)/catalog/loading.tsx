@@ -7,31 +7,28 @@ export default async function CatalogLoading() {
 
   return (
     <div
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6"
+      className="pb-10"
       role="status"
       aria-label={tc("loading")}
       aria-busy="true"
     >
-      <header className="mb-8 flex flex-col items-center gap-3 text-center">
-        <Skeleton className="h-10 w-72 max-w-full" />
-        <Skeleton className="h-4 w-96 max-w-full" />
-      </header>
+      <section className="section-shell pt-14 sm:pt-20">
+        <Skeleton className="mx-auto h-4 w-32" />
+        <Skeleton className="mx-auto mt-5 h-20 w-full max-w-3xl" />
+        <Skeleton className="mx-auto mt-5 h-4 w-full max-w-xl" />
+      </section>
 
-      <div className="glass rounded-2xl p-4">
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3, 4].map((item) => (
-            <Skeleton key={item} className="h-10 w-full rounded-lg" />
-          ))}
-          <Skeleton className="h-10 w-full rounded-lg lg:col-span-2" />
+      <div className="section-shell mt-10">
+        <Skeleton className="h-[150px] rounded-[26px]" />
+        <div className="mt-8 flex items-center justify-between border-b border-white/[0.07] pb-4">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-4 w-24" />
         </div>
-      </div>
-
-      <Skeleton className="mt-6 h-4 w-28" />
-
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 8 }, (_, item) => (
-          <ProductCardSkeleton key={item} />
-        ))}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 9 }, (_, item) => (
+            <ProductCardSkeleton key={item} />
+          ))}
+        </div>
       </div>
     </div>
   );

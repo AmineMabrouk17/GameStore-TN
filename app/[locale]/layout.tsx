@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { GeistSans } from "geist/font/sans";
-import { Cairo } from "next/font/google";
+import { Anton, Cairo } from "next/font/google";
 import { hasLocale } from "use-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,6 +15,13 @@ const cairo = Cairo({
   subsets: ["arabic", "latin"],
   weight: ["400", "600", "800", "900"],
   variable: "--font-cairo",
+  display: "swap",
+});
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
@@ -83,7 +90,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${GeistSans.variable} ${cairo.variable}`}
+      className={`${GeistSans.variable} ${cairo.variable} ${anton.variable}`}
     >
       <body
         className="min-h-dvh bg-background text-foreground antialiased"

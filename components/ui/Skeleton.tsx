@@ -7,7 +7,7 @@ export type SkeletonProps = HTMLAttributes<HTMLDivElement>;
 export function Skeleton({ className, ...props }: SkeletonProps) {
   return (
     <div
-      className={cn("relative overflow-hidden rounded-lg bg-white/[0.06]", className)}
+      className={cn("relative overflow-hidden rounded-[10px] bg-white/[0.05]", className)}
       aria-hidden
       {...props}
     >

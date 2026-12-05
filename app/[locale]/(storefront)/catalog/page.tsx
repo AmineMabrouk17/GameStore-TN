@@ -82,40 +82,56 @@ export default async function CatalogPage({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl font-black sm:text-4xl">
-          <span className="text-gradient">{t("title")}</span>
-        </h1>
-        <p className="mt-2 text-neutral-400">{t("subtitle")}</p>
-      </header>
+    <div className="pb-10">
+      <section className="relative overflow-hidden pb-10 pt-14 sm:pt-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(55%_55%_at_50%_0%,rgb(79_90_240/0.24),transparent_72%)]"
+        />
+        <div className="section-shell relative text-center">
+          <p className="eyebrow">{t("category")} · GameStore TN</p>
+          <h1 className="font-display mx-auto mt-4 max-w-[900px] text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.96] text-white">
+            {t("title")} <span className="text-primary">/</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[560px] text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t("subtitle")}
+          </p>
+        </div>
+      </section>
 
-      <Suspense>
-        <FilterBar categories={categories} current={current} />
-      </Suspense>
+      <div className="section-shell">
+        <Suspense>
+          <FilterBar categories={categories} current={current} />
+        </Suspense>
 
-      <p className="mt-6 text-sm font-bold text-neutral-400" aria-live="polite">
-        {t("resultsCount", { count: result.total })}
-      </p>
+        <div className="mt-8 flex items-center justify-between gap-4 border-b border-white/[0.07] pb-4">
+          <p className="eyebrow" aria-live="polite">
+            {t("resultsCount", { count: result.total })}
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/25">
+            {current.categorySlug ?? t("allCategories")}
+          </p>
+        </div>
 
-      <div className="mt-10">
-        {result.items.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {result.items.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-            <Pagination
-              page={filters.page}
-              pageSize={filters.pageSize}
-              total={result.total}
-              query={query}
-            />
-          </>
-        )}
+        <div className="mt-8">
+          {result.items.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {result.items.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+              <Pagination
+                page={filters.page}
+                pageSize={filters.pageSize}
+                total={result.total}
+                query={query}
+              />
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
