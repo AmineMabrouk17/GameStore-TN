@@ -46,7 +46,7 @@ function Switcher() {
             disabled={pending}
             aria-label={LOCALE_LABELS[loc]}
             aria-pressed={isActive}
-            className={`rounded-full px-2 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:px-2.5 ${
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:px-2.5 ${
               isActive
                 ? "bg-white text-[#000312]"
                 : "text-white/45 hover:text-white"

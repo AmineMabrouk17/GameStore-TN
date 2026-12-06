@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Ghost } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui";
 
 export default function EmptyState() {
   const t = useTranslations("catalog");
@@ -15,14 +14,20 @@ export default function EmptyState() {
       <h2 className="font-display mt-6 text-3xl uppercase text-white">
         {t("emptyTitle")}
       </h2>
-      <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/55">
+      <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/60">
         {t("emptySubtitle")}
       </p>
-      <Link href="/catalog" className="mt-7 inline-block">
-        <Button variant="secondary" size="sm">
-          {te("backHome")}
-        </Button>
+      <Link
+        href="/catalog"
+        className="mt-7 inline-flex h-9 items-center justify-center rounded-[10px] bg-white px-4 text-xs font-semibold text-[#000312] transition-colors hover:bg-white/90"
+      >
+        {t("emptyAction")}
       </Link>
+      <p className="mt-5 text-xs text-white/55">
+        <Link href="/" className="underline-offset-4 hover:text-white hover:underline">
+          {te("backHome")}
+        </Link>
+      </p>
     </div>
   );
 }

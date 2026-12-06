@@ -173,20 +173,23 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </Button>
               </a>
             )}
-            {!isSold && (
-              <a href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="secondary" className="w-full">
-                  <FacebookIcon className="size-4" aria-hidden />
-                  {tp("contactFacebook")}
-                </Button>
-              </a>
-            )}
             {!isSold && telHref && (
               <a href={telHref}>
                 <Button size="lg" variant="outline" className="w-full">
                   <Phone className="size-4" aria-hidden />
                   {tc("call")}
                 </Button>
+              </a>
+            )}
+            {!isSold && (
+              <a
+                href={FACEBOOK_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white/60 transition-colors hover:text-white"
+              >
+                <FacebookIcon className="size-3.5" aria-hidden />
+                {tp("contactFacebook")}
               </a>
             )}
             {isSold && (

@@ -9,6 +9,8 @@ export interface FadeInProps {
   delay?: number;
   duration?: number;
   y?: number;
+  /** Above-the-fold content must be visible before hydration. */
+  instant?: boolean;
 }
 
 export function FadeIn({
@@ -17,8 +19,13 @@ export function FadeIn({
   delay = 0,
   duration = 0.6,
   y = 24,
+  instant = false,
 }: FadeInProps) {
   const reducedMotion = useReducedMotion();
+
+  if (instant) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
