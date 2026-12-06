@@ -61,7 +61,8 @@
     "emptySubtitle": "Élargissez vos critères ou revenez plus tard — de nouveaux comptes arrivent régulièrement.",
     "featured": "En vedette",
     "viewAccount": "Voir le compte",
-    "marketEyebrow": "LA BOUTIQUE"
+    "marketEyebrow": "LA BOUTIQUE",
+    "emptyAction": "Voir tous les comptes"
   },
   "product": {
     "specs": "Caractéristiques",

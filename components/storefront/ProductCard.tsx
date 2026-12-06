@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const STATUS_STYLE: Record<ProductStatus, string> = {
   AVAILABLE: "bg-white text-[#000312]",
   RESERVED: "bg-warning text-[#000312]",
-  SOLD: "bg-white/15 text-white/70",
+  SOLD: "bg-danger text-white",
 };
 
 interface ProductCardProps {
@@ -60,7 +60,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         >
           {statusLabel}
         </span>
-        <span className="absolute end-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+        <span className="absolute end-4 top-4 z-10 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
           #{product.id.slice(0, 6)}
         </span>
 
@@ -86,7 +86,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="eyebrow text-[9px] text-white/35">
+        <p className="eyebrow text-[11px] text-white/60">
           {categoryName ?? tp("category")}
         </p>
         <h3 className="mt-2 line-clamp-2 min-h-[2.8em] text-[15px] font-semibold leading-snug text-white">
@@ -103,19 +103,19 @@ export default function ProductCard({ product }: ProductCardProps) {
             <p className="font-display text-[1.65rem] leading-none text-white">
               {formatPrice(product.price, product.currency, locale)}
             </p>
-            <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.14em] text-white/30">
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
               {product.featured ? t("featured") : tp("status")} ·{" "}
               {statusLabel}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {whatsappHref && !isSold && (
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={tc("whatsapp")}
-                className="grid size-10 place-items-center rounded-[10px] border border-white/12 text-white/70 transition-colors hover:border-primary hover:text-primary"
+                className="grid size-11 place-items-center rounded-[10px] border border-white/12 text-white/70 transition-colors hover:border-primary hover:text-primary"
               >
                 <MessageCircle className="size-4" aria-hidden />
               </a>
@@ -123,7 +123,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <Link
               href={`/product/${product.id}`}
               aria-label={t("viewAccount")}
-              className="grid size-10 place-items-center rounded-[10px] bg-primary text-white transition-colors hover:bg-[#6570ff]"
+              className="grid size-11 place-items-center rounded-[10px] bg-primary text-white transition-colors hover:bg-[#6570ff]"
             >
               <ArrowUpRight className="size-4 rtl:rotate-90" aria-hidden />
             </Link>

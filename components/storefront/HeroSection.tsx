@@ -51,7 +51,7 @@ export default async function HeroSection({
       />
 
       <div className="section-shell relative text-center">
-        <FadeIn y={12} duration={0.5}>
+        <FadeIn instant y={12} duration={0.5}>
           <p className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-70" />
@@ -63,7 +63,7 @@ export default async function HeroSection({
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.08} y={28} duration={0.7}>
+        <FadeIn instant delay={0.08} y={28} duration={0.7}>
           <h1 className="font-display mx-auto mt-7 max-w-[16ch] text-[clamp(2.8rem,6vw,5rem)] uppercase leading-[0.96] tracking-[-0.01em] text-white">
             {t("titleLine1")}
             <br />
@@ -71,13 +71,13 @@ export default async function HeroSection({
           </h1>
         </FadeIn>
 
-        <FadeIn delay={0.16} y={20}>
+        <FadeIn instant delay={0.16} y={20}>
           <p className="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t("subtitle")}
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.22} y={16}>
+        <FadeIn instant delay={0.22} y={16}>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href="/catalog">
               <Button size="lg">
@@ -96,7 +96,7 @@ export default async function HeroSection({
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.28} y={14}>
+        <FadeIn instant delay={0.28} y={14}>
           <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-white/55">
             <span>
               <span className="font-display text-lg text-white">{stats.available}</span>{" "}
@@ -115,7 +115,7 @@ export default async function HeroSection({
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.18} y={26} duration={0.85}>
+        <FadeIn instant delay={0.18} y={26} duration={0.85}>
           <div className="relative mx-auto mt-12 h-[260px] w-full max-w-[980px] sm:mt-16 sm:h-[330px]">
             <div
               className="absolute inset-x-[6%] bottom-0 top-10 rounded-t-[999px] border border-white/10 bg-[linear-gradient(180deg,rgb(24_27_58/0.9),rgb(0_3_18/0.2))]"
@@ -167,7 +167,7 @@ export default async function HeroSection({
                         </span>
                       )}
                       {isCenter && (
-                        <span className="absolute -top-2.5 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-white">
+                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-white">
                           {label}
                         </span>
                       )}
@@ -189,7 +189,7 @@ export default async function HeroSection({
             {product && title && (
               <Link
                 href={`/product/${product.id}`}
-                className="group absolute bottom-2 start-1/2 z-20 flex w-[min(92%,440px)] -translate-x-1/2 items-center justify-between gap-4 rounded-[16px] border border-white/10 bg-[#111320]/95 p-3 ps-4 text-start backdrop-blur-md transition-colors hover:border-primary/50"
+                className="group absolute bottom-2 inset-x-0 z-20 mx-auto flex w-[min(92%,440px)] items-center justify-between gap-4 rounded-[16px] border border-white/10 bg-[#111320]/95 p-3 ps-4 text-start backdrop-blur-md transition-colors hover:border-primary/50"
               >
                 <div className="min-w-0">
                   <p className="eyebrow text-[9px]">{categoryName ?? tCatalog("category")}</p>

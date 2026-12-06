@@ -19,13 +19,13 @@ export default async function HowItWorks() {
       <div className="section-shell">
         <FadeIn>
           <div className="text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/85">
               {t("eyebrow")}
             </p>
             <h2 className="font-display mt-4 text-[clamp(2.2rem,4.8vw,3.8rem)] uppercase leading-[0.98] text-white">
               {t("headingA")}
               <br />
-              <span className="text-white/55">{t("headingB")}</span>
+              <span className="text-white">{t("headingB")}</span>
             </h2>
           </div>
         </FadeIn>
@@ -53,7 +53,7 @@ export default async function HowItWorks() {
                 <h3 className="font-display mt-7 text-[1.55rem] uppercase leading-none text-white">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-white/65">
+                <p className="mt-3 text-[13px] leading-relaxed text-white">
                   {step.desc}
                 </p>
               </div>

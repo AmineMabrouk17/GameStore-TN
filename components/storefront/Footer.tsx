@@ -50,7 +50,7 @@ export default function Footer({ categories = [] }: FooterProps) {
 
           {categories.length > 0 && (
             <nav
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/30"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/60"
               aria-label={t("categories")}
             >
               {categories.slice(0, 6).map((category) => (
@@ -65,12 +65,12 @@ export default function Footer({ categories = [] }: FooterProps) {
             </nav>
           )}
 
-          <div className="flex flex-col items-center gap-2 text-center text-[11px] uppercase tracking-[0.12em] text-white/25">
+          <div className="flex flex-col items-center gap-2 text-center text-[11px] uppercase tracking-[0.12em] text-white/55">
             <p>
               © {new Date().getFullYear()} GameStore TN — {t("rights")} ·{" "}
               {t("madeIn")}
             </p>
-            <p className="text-white/15">Tunisia · الدفع بالدينار · Paiement en dinars</p>
+            <p className="text-white/45">Tunisia · الدفع بالدينار · Paiement en dinars</p>
           </div>
         </div>
       </div>
